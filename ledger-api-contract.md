@@ -65,6 +65,32 @@ clients and the backend implementation.
 - Internal implementation details and sensitive information
   must never be exposed.
 
+#### Standard error response structure
+
+All error responses use the RFC 9457 Problem Details format:
+
+- type: Problem type URI.
+- title: Short human-readable summary.
+- status: HTTP status code.
+- detail: Explanation of the specific error.
+- instance: Optional URI identifying the occurrence.
+- code: Application-specific machine-readable error code,
+  included where applicable.
+
+Example:
+
+Content-Type: application/problem+json
+
+```json
+{
+  "type": "about:blank",
+  "title": "Conflict",
+  "status": 409,
+  "detail": "The source account has insufficient funds.",
+  "code": "INSUFFICIENT_FUNDS"
+}
+```
+
 ### Idempotency
 - POST /transfers requires an Idempotency-Key header.
 - The same key and identical payload must not create
@@ -161,7 +187,10 @@ All errors follow the API-wide RFC 9457 error format.
 
 #### Ordering
 - Accounts are returned newest first.
-- UUID is used as a secondary sort key for deterministic ordering.
+- Ordering is created_at DESC, then id DESC for deterministic ordering.
+
+#### Response metadata
+- total represents the total number of matching accounts before pagination is applied.
 
 #### Successful response
 
@@ -273,6 +302,10 @@ with a specific account.
 - created_at DESC is the primary ordering.
 - Entry UUID DESC is the secondary ordering.
 
+#### Response metadata
+
+- total represents the total number of matching ledger entries for the account before pagination is applied.
+
 #### Successful response
 
 **Status:** 200 OK
@@ -283,9 +316,9 @@ Response body:
 {
   "items": [
     {
-      "id": "entry-001",
+      "id": "850e8400-e29b-41d4-a716-446655440000",
       "account_id": "550e8400-e29b-41d4-a716-446655440000",
-      "transfer_id": "transfer-001",
+      "transfer_id": "750e8400-e29b-41d4-a716-446655440000",
       "entry_type": "CREDIT",
       "amount_minor": 200000,
       "currency": "INR",
@@ -420,12 +453,19 @@ All operations commit together or roll back together.
 
 No partially completed transfer is allowed.
 
+The operation must preserve these invariants:
+- Account balances must never become negative.
+- Every successfully posted transfer generates exactly two
+  immutable ledger entries: one debit and one credit.
+- The debit and credit entries must have the same amount and currency.
+
 #### Error responses
 
 | Condition | HTTP status |
 |---|---|
 | Malformed JSON | 400 |
 | Missing or empty Idempotency-Key | 400 |
+| Idempotency-Key exceeds 255 characters | 400 |
 | Invalid UUID format | 422 |
 | Invalid or non-positive amount | 422 |
 | Amount exceeds BIGINT maximum	| 422 | 
