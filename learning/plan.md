@@ -150,11 +150,11 @@ Resources: [LeetCode problem set](https://leetcode.com/problemset/) · [NeetCode
 **Deliverable:** ledger-api-contract.md with every endpoint, example request and response, status codes and error shape.
 
 **Practice checklist:**
-- [ ] Define Account, Transfer and LedgerEntry fields; amounts are integer minor units (BIGINT in PostgreSQL)
-- [ ] Design POST /accounts, GET /accounts and GET /accounts/{account_id}
-- [ ] Design GET /accounts/{account_id}/entries with limit/offset pagination
-- [ ] Design POST /transfers (Idempotency-Key header required) and GET /transfers/{transfer_id}
-- [ ] List every error case with its status code and response shape
+- [x] Define Account, Transfer and LedgerEntry fields; amounts are integer minor units (BIGINT in PostgreSQL)
+- [x] Design POST /accounts, GET /accounts and GET /accounts/{account_id}
+- [x] Design GET /accounts/{account_id}/entries with limit/offset pagination
+- [x] Design POST /transfers (Idempotency-Key header required) and GET /transfers/{transfer_id}
+- [x] List every error case with its status code and response shape
 
 **Resources:** [MDN HTTP methods](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods) · [FastAPI path parameters](https://fastapi.tiangolo.com/tutorial/path-params/) · [FastAPI query parameters](https://fastapi.tiangolo.com/tutorial/query-params/) · [FastAPI request body](https://fastapi.tiangolo.com/tutorial/body/) · [FastAPI header parameters](https://fastapi.tiangolo.com/tutorial/header-params/) · [Stripe: idempotent requests](https://docs.stripe.com/api/idempotent_requests)
 
