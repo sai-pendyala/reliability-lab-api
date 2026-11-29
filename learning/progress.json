@@ -46,8 +46,8 @@
     "weekly_reviews": 12,
     "review_minutes": 240
   },
-  "completed_sessions": 4,
-  "completion_percent": 5.6,
+  "completed_sessions": 5,
+  "completion_percent": 7,
   "days": [
     {
       "id": "D1",
@@ -236,9 +236,9 @@
       "duration_minutes": 60,
       "extension_minutes": 15,
       "extension_task": "Review the contract and remove any endpoint or field that is not necessary for the learning project.",
-      "status": "not_started",
-      "completed_at": null,
-      "notes": "",
+      "status": "completed",
+      "completed_at": "2026-11-29",
+      "notes": "Completed interactively on 29 November 2026. Designed and reviewed ledger-api-contract.md covering Account, Transfer and LedgerEntry resources; six business endpoints; request/response schemas; pagination; HTTP status codes; RFC 9457 errors; idempotency; BIGINT bounds; and atomic ledger invariants. Final contract refinements committed to main.",
       "tasks": [
         "Define Account, Transfer and LedgerEntry fields; amounts are integer minor units (BIGINT in PostgreSQL)",
         "Design POST /accounts, GET /accounts and GET /accounts/{account_id}",
