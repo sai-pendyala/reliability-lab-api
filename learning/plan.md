@@ -168,10 +168,10 @@ Resources: [LeetCode problem set](https://leetcode.com/problemset/) · [NeetCode
 **Deliverable:** A minimal app with GET /, GET /healthz and GET /about visible in /docs and /openapi.json, committed and pushed.
 
 **Practice checklist:**
-- [ ] Read the Day 1 app and explain the app instance and the route decorator
-- [ ] Add GET /healthz (liveness only) and GET /about
-- [ ] Inspect /docs and /openapi.json
-- [ ] Commit and push the change
+- [x] Read the Day 1 app and explain the app instance and the route decorator
+- [x] Add GET /healthz (liveness only) and GET /about
+- [x] Inspect /docs and /openapi.json
+- [x] Commit and push the change
 
 **Resources:** [FastAPI first steps](https://fastapi.tiangolo.com/tutorial/first-steps/)
 
