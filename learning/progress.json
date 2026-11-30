@@ -46,8 +46,8 @@
     "weekly_reviews": 12,
     "review_minutes": 240
   },
-  "completed_sessions": 5,
-  "completion_percent": 7,
+  "completed_sessions": 6,
+  "completion_percent": 8.5,
   "days": [
     {
       "id": "D1",
@@ -265,9 +265,9 @@
       "duration_minutes": 60,
       "extension_minutes": 15,
       "extension_task": "Find the three route definitions in the generated OpenAPI document.",
-      "status": "not_started",
-      "completed_at": null,
-      "notes": "",
+      "status": "completed",
+      "completed_at": "2026-11-30",
+      "notes": "Completed interactively on 30 November 2026. Added GET /healthz as a liveness-only endpoint and GET /about with non-sensitive service information. Verified the three routes (GET /, GET /healthz, GET /about) in Swagger UI and the generated /openapi.json document. Changes pushed to main.",
       "tasks": [
         "Read the Day 1 app and explain the app instance and the route decorator",
         "Add GET /healthz (liveness only) and GET /about",
