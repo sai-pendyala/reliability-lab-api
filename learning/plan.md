@@ -185,10 +185,10 @@ Resources: [LeetCode problem set](https://leetcode.com/problemset/) · [NeetCode
 **Deliverable:** Two account endpoints with predictable success, empty-list, not-found and invalid-ID behaviour.
 
 **Practice checklist:**
-- [ ] Create a small in-memory list of sample accounts with integer minor-unit balances
-- [ ] Implement GET /accounts and the empty-list case
-- [ ] Implement GET /accounts/{account_id} with a typed path parameter
-- [ ] Test an existing ID, an unknown ID and a malformed ID
+- [x] Create a small in-memory list of sample accounts with integer minor-unit balances
+- [x] Implement GET /accounts and the empty-list case
+- [x] Implement GET /accounts/{account_id} with a typed path parameter
+- [x] Test an existing ID, an unknown ID and a malformed ID
 
 **Resources:** [FastAPI path parameters](https://fastapi.tiangolo.com/tutorial/path-params/) · [FastAPI error handling](https://fastapi.tiangolo.com/tutorial/handling-errors/) · [FastAPI response models](https://fastapi.tiangolo.com/tutorial/response-model/)
 
