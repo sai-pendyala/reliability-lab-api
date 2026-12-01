@@ -46,8 +46,8 @@
     "weekly_reviews": 12,
     "review_minutes": 240
   },
-  "completed_sessions": 6,
-  "completion_percent": 8.5,
+  "completed_sessions": 7,
+  "completion_percent": 9.9,
   "days": [
     {
       "id": "D1",
@@ -301,9 +301,9 @@
       "duration_minutes": 60,
       "extension_minutes": 15,
       "extension_task": "Explain the difference between a route path and the value supplied for a path parameter.",
-      "status": "not_started",
-      "completed_at": null,
-      "notes": "",
+      "status": "completed",
+      "completed_at": "2026-12-01",
+      "notes": "Completed interactively on 1 December 2026. Added three in-memory sample accounts using UUID identifiers, INR and integer minor-unit balances. Implemented GET /accounts returning the collection in an items envelope and GET /accounts/{account_id} using a typed UUID path parameter. Verified 200 for an existing account, 404 for a valid but unknown UUID, and 422 for an invalid UUID. Changes pushed to main.",
       "tasks": [
         "Create a small in-memory list of sample accounts with integer minor-unit balances",
         "Implement GET /accounts and the empty-list case",
