@@ -2,6 +2,27 @@ from fastapi import FastAPI
 
 app = FastAPI()
 
+accounts = [
+    {
+        "id": "4ed95672-87e5-4363-a07b-9a36757b5052",
+        "name": "Sai",
+        "currency": "INR",
+        "balance_minor": "1000000",
+    },
+    {
+        "id": "cc220bed-845b-49f2-8f94-f3f2a8fc1c5b",
+        "name": "Savings",
+        "currency": "INR",
+        "balance_minor": "500000",
+    },
+    {
+        "id": "40c6d509-36ce-4ad4-917d-95d425c4e76d",
+        "name": "Emergency Fund",
+        "currency": "INR",
+        "balance_minor": "250000",
+    },
+]
+
 
 @app.get("/")
 def read_root():
