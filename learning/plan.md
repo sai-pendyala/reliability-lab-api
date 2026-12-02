@@ -202,10 +202,10 @@ Resources: [LeetCode problem set](https://leetcode.com/problemset/) · [NeetCode
 **Deliverable:** An entry-history endpoint with bounded pagination and documented examples.
 
 **Practice checklist:**
-- [ ] Implement GET /accounts/{account_id}/entries over an in-memory list
-- [ ] Add limit and offset with defaults and a maximum limit
-- [ ] Return entries in a stable chronological order
-- [ ] Test first page, next page and an account with no entries
+- [x] Implement GET /accounts/{account_id}/entries over an in-memory list
+- [x] Add limit and offset with defaults and a maximum limit
+- [x] Return entries in a stable chronological order
+- [x] Test first page, next page and an account with no entries
 
 **Resources:** [FastAPI query parameters](https://fastapi.tiangolo.com/tutorial/query-params/) · [FastAPI query parameter validation](https://fastapi.tiangolo.com/tutorial/query-params-str-validations/)
 
