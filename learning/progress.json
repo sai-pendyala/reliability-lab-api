@@ -46,8 +46,8 @@
     "weekly_reviews": 12,
     "review_minutes": 240
   },
-  "completed_sessions": 7,
-  "completion_percent": 9.9,
+  "completed_sessions": 8,
+  "completion_percent": 11.3,
   "days": [
     {
       "id": "D1",
@@ -333,9 +333,9 @@
       "duration_minutes": 60,
       "extension_minutes": 15,
       "extension_task": "Test boundary values for limit and offset and document what the API returns.",
-      "status": "not_started",
-      "completed_at": null,
-      "notes": "",
+      "status": "completed",
+      "completed_at": "2026-12-02",
+      "notes": "Completed interactively on 2 December 2026. Added six in-memory ledger-entry fixtures across three accounts, implemented GET /accounts/{account_id}/entries with UUID path validation, account existence checking, limit (1–100) and offset (>=0) query validation, account filtering, deterministic created_at DESC / id DESC sorting, pagination slicing and total count before slicing. Verified first, second, final and beyond-end pages; limit=0, limit=101 and offset=-1 return 422; an existing account with no entries returns 200 with an empty items array and total=0. Endpoint and fixtures pushed to main.",
       "tasks": [
         "Implement GET /accounts/{account_id}/entries over an in-memory list",
         "Add limit and offset with defaults and a maximum limit",
