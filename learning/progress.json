@@ -46,8 +46,8 @@
     "weekly_reviews": 12,
     "review_minutes": 240
   },
-  "completed_sessions": 8,
-  "completion_percent": 11.3,
+  "completed_sessions": 9,
+  "completion_percent": 12.7,
   "days": [
     {
       "id": "D1",
@@ -369,9 +369,9 @@
       "duration_minutes": 60,
       "extension_minutes": 15,
       "extension_task": "Add a maximum length for the account name and test both boundaries.",
-      "status": "not_started",
-      "completed_at": null,
-      "notes": "",
+      "status": "completed",
+      "completed_at": "2026-12-04",
+      "notes": "Completed and verified on 2026-12-04; changes pushed to main. Added AccountCreate with extra-field rejection, name length bounds (1–100), whitespace-only name rejection and INR-only currency. Implemented POST /accounts with 201 Created, server-generated UUID, zero initial balance, UTC creation timestamp, Location header and append to the shared in-memory account list. Verified the created account can be retrieved with GET /accounts/{account_id}. Added TransferCreate with UUID parsing, strict positive BIGINT amount validation, extra-field rejection and a model-level rule preventing identical source and destination accounts. Tested a valid transfer model, rejected same-account transfers, and confirmed 0, negative, string and decimal amounts are rejected. Tested FastAPI's HTTP 422 validation response for a whitespace-only account name.",
       "tasks": [
         "Create an AccountCreate model with name and currency validation",
         "Implement POST /accounts in memory and return 201",
