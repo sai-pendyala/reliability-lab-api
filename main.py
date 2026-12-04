@@ -1,12 +1,43 @@
-from fastapi import FastAPI
-from fastapi import HTTPException
-from fastapi import Query
+from fastapi import FastAPI, HTTPException, Response, status, Query
 
-from typing import Annotated
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
-from uuid import UUID
+from typing import Annotated, Literal
+
+from uuid import UUID, uuid4
+
+from datetime import datetime, timezone
 
 app = FastAPI()
+
+
+class AccountCreate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    name: str = Field(min_length=1, max_length=100)
+    currency: Literal["INR"]
+
+    @field_validator("name")
+    @classmethod
+    def validate_name(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError("Name must not be blank")
+        return value
+
+
+class TransferCreate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    source_account_id: UUID
+    destination_account_id: UUID
+    amount: int = Field(gt=0, le=9_223_372_036_854_775_807, strict=True)
+
+    @model_validator(mode="after")
+    def validate_different_accounts(self):
+        if self.source_account_id == self.destination_account_id:
+            raise ValueError("Source and destination accounts must be different")
+        return self
+
 
 accounts = [
     {
@@ -136,7 +167,28 @@ def get_entries(
                 reverse=True,
             )
             total = len(sorted_account_entries)
-            page_entries = sorted_account_entries[offset:offset+limit]
-            return {"items": page_entries, "limit": limit, "offset": offset, "total": total}
+            page_entries = sorted_account_entries[offset : offset + limit]
+            return {
+                "items": page_entries,
+                "limit": limit,
+                "offset": offset,
+                "total": total,
+            }
     else:
         raise HTTPException(status_code=404, detail="Account not found")
+
+
+@app.post("/accounts", status_code=status.HTTP_201_CREATED)
+def create_account(account_data: AccountCreate, response: Response):
+    new_account = {
+        "id": str(uuid4()),
+        "name": account_data.name,
+        "currency": account_data.currency,
+        "balance_minor": 0,
+        "created_at": datetime.now(timezone.utc).isoformat().replace("+00.00", "Z"),
+    }
+
+    accounts.append(new_account)
+    response.headers["Location"] = f"/accounts/{new_account['id']}"
+
+    return new_account
