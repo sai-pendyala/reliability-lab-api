@@ -219,10 +219,10 @@ Resources: [LeetCode problem set](https://leetcode.com/problemset/) · [NeetCode
 **Deliverable:** POST /accounts returns 201 for valid input and a clear 422 for invalid input; TransferCreate is defined and validated.
 
 **Practice checklist:**
-- [ ] Create an AccountCreate model with name and currency validation
-- [ ] Implement POST /accounts in memory and return 201
-- [ ] Create a TransferCreate model: positive integer amount, two different accounts
-- [ ] Inspect the validation errors for accepted and rejected payloads
+- [x] Create an AccountCreate model with name and currency validation
+- [x] Implement POST /accounts in memory and return 201
+- [x] Create a TransferCreate model: positive integer amount, two different accounts
+- [x] Inspect the validation errors for accepted and rejected payloads
 
 **Resources:** [FastAPI request body](https://fastapi.tiangolo.com/tutorial/body/) · [FastAPI response models](https://fastapi.tiangolo.com/tutorial/response-model/) · [FastAPI response status codes](https://fastapi.tiangolo.com/tutorial/response-status-code/)
 
