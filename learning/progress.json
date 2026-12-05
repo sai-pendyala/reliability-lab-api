@@ -46,8 +46,8 @@
     "weekly_reviews": 12,
     "review_minutes": 240
   },
-  "completed_sessions": 9,
-  "completion_percent": 12.7,
+  "completed_sessions": 10,
+  "completion_percent": 14.1,
   "days": [
     {
       "id": "D1",
@@ -409,9 +409,9 @@
       "duration_minutes": 60,
       "extension_minutes": 15,
       "extension_task": "Show with a curl example that internal-only fields are never returned.",
-      "status": "not_started",
-      "completed_at": null,
-      "notes": "",
+      "status": "completed",
+      "completed_at": "2026-12-05",
+      "notes": "Completed and verified on 2026-12-05; refactor pushed to main. Added AccountRead, LedgerEntryRead, TransferRead, AccountListRead, LedgerEntryPageRead and ProblemDetails schemas, keeping request models separate. Added response models to account detail, account creation, account collection and ledger-entry page endpoints. Added RFC 9457-style HTTPException and request-validation handlers, distinguishing malformed JSON (400/MALFORMED_JSON) from ordinary validation failures (422/VALIDATION_ERROR); verified 404 and 422 responses after router migration and verified 400 before migration. Documented ProblemDetails media types and schemas in OpenAPI for applicable account responses. Moved health and account routes into APIRouter modules, request/response schemas into app/schemas.py, and shared in-memory accounts/entries into app/store.py. Verified health, account list, account detail and ledger-entry endpoints after migration. Generic 409 handling is present in the global HTTPException handler (CONFLICT); transfer-specific 409 behaviour and route documentation are deferred until transfer endpoints are implemented.",
       "tasks": [
         "Create AccountRead, LedgerEntryRead and TransferRead schemas",
         "Return the D4 error shape for 404, 409 and 422 cases",
