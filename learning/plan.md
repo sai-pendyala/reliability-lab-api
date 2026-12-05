@@ -236,11 +236,11 @@ Resources: [LeetCode problem set](https://leetcode.com/problemset/) · [NeetCode
 **Deliverable:** Endpoints use explicit response models and one consistent error body; the generated OpenAPI schemas look right.
 
 **Practice checklist:**
-- [ ] Create AccountRead, LedgerEntryRead and TransferRead schemas
-- [ ] Return the D4 error shape for 404, 409 and 422 cases
-- [ ] Exercise each error case with curl and record the responses
-- [ ] Inspect the generated OpenAPI schemas
-- [ ] Move the routes into an APIRouter module (app/routers) so main.py stays small
+- [x] Create AccountRead, LedgerEntryRead and TransferRead schemas
+- [x] Return the D4 error shape for 404, 409 and 422 cases (generic 409 handling is in place; transfer-specific use is deferred until transfer endpoints exist)
+- [x] Exercise the applicable error cases with curl and record the responses (404, 422 after router migration; malformed JSON 400 before migration)
+- [x] Inspect the generated OpenAPI schemas
+- [x] Move the routes into an APIRouter module (app/routers) so main.py stays small
 
 **Resources:** [FastAPI response models](https://fastapi.tiangolo.com/tutorial/response-model/) · [FastAPI error handling](https://fastapi.tiangolo.com/tutorial/handling-errors/) · [FastAPI response status codes](https://fastapi.tiangolo.com/tutorial/response-status-code/) · [FastAPI bigger applications](https://fastapi.tiangolo.com/tutorial/bigger-applications/)
 
