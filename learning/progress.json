@@ -46,8 +46,8 @@
     "weekly_reviews": 12,
     "review_minutes": 240
   },
-  "completed_sessions": 11,
-  "completion_percent": 15.5,
+  "completed_sessions": 12,
+  "completion_percent": 16.9,
   "days": [
     {
       "id": "D1",
@@ -454,9 +454,9 @@
       "duration_minutes": 60,
       "extension_minutes": 0,
       "extension_task": null,
-      "status": "not_started",
-      "completed_at": null,
-      "notes": "",
+      "status": "completed",
+      "completed_at": "2026-12-08",
+      "notes": "Hands-on work completed and verified interactively: completed a Killercoda Docker scenario; ran hello-world and Alpine, inspected container state/logs, and removed the Alpine container; pulled postgres:18.7 and started a fresh container with a named volume, fake local-only credentials and loopback-only port publishing; connected with psql, created a test table and row, restarted the container and confirmed the row persisted. The requested Docker command note was explicitly waived by the learner and was not created.",
       "tasks": [
         "Complete one short browser Docker scenario",
         "Run hello-world and Alpine; inspect logs, stop and remove them",
