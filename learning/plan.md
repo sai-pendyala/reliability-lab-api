@@ -251,13 +251,15 @@ Resources: [LeetCode problem set](https://leetcode.com/problemset/) · [NeetCode
 
 **60-minute session:** Use a short browser Docker scenario, then locally: run hello-world and a small Alpine container to learn image versus container, then run the official PostgreSQL image with a named volume and a fake local-only password and connect with psql.
 
-**Deliverable:** A Docker command note and a running local PostgreSQL container with a named volume; you can explain image versus container.
+**Deliverable:** A running local PostgreSQL container with a named volume; explain image versus container. The Docker command note was waived by the learner.
 
 **Practice checklist:**
-- [ ] Complete one short browser Docker scenario
-- [ ] Run hello-world and Alpine; inspect logs, stop and remove them
-- [ ] Run the official PostgreSQL image (pin a current supported major version tag) with a named volume and a fake password
-- [ ] Connect with psql, create a database and a table, restart the container and confirm the data remains
+- [x] Complete one short browser Docker scenario
+- [x] Run hello-world and Alpine; inspect logs, stop and remove them
+- [x] Run the official PostgreSQL image (pin a current supported major version tag) with a named volume and a fake password
+- [x] Connect with psql, create a database and a table, restart the container and confirm the data remains
+
+**Completion note (08 Dec 2026):** Hands-on work completed. The requested Docker command note was intentionally skipped.
 
 **Resources:** [Killercoda Docker scenarios](https://killercoda.com/docker) · [Play with Docker classroom](https://training.play-with-docker.com/) · [Docker getting started](https://docs.docker.com/get-started/) · [Official PostgreSQL image on Docker Hub](https://hub.docker.com/_/postgres) · [PostgreSQL psql](https://www.postgresql.org/docs/current/app-psql.html)
 
