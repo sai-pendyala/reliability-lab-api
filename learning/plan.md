@@ -269,10 +269,10 @@ Resources: [LeetCode problem set](https://leetcode.com/problemset/) · [NeetCode
 **Deliverable:** A schema.sql with keys, foreign keys, unique and CHECK constraints and BIGINT money columns, plus queries for an account balance and an account history.
 
 **Practice checklist:**
-- [ ] Complete 15 minutes of guided SQL practice (PostgreSQL Exercises or SQLBolt)
-- [ ] Create the four tables with primary keys, foreign keys, UNIQUE and CHECK constraints
-- [ ] Use BIGINT for amounts and balances and explain why INTEGER is risky for minor units
-- [ ] Write queries for balance-from-entries and for an account's entries in order
+- [x] Complete 15 minutes of guided SQL practice (PostgreSQL Exercises or SQLBolt)
+- [x] Create the four tables with primary keys, foreign keys, UNIQUE and CHECK constraints
+- [x] Use BIGINT for amounts and balances and explain why INTEGER is risky for minor units
+- [x] Write queries for balance-from-entries and for an account's entries in order
 
 **Resources:** [PostgreSQL Exercises (interactive)](https://pgexercises.com/) · [SQLBolt (interactive)](https://sqlbolt.com/) · [PostgreSQL constraints](https://www.postgresql.org/docs/current/ddl-constraints.html) · [PostgreSQL numeric types](https://www.postgresql.org/docs/current/datatype-numeric.html)
 
