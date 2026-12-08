@@ -46,8 +46,8 @@
     "weekly_reviews": 12,
     "review_minutes": 240
   },
-  "completed_sessions": 10,
-  "completion_percent": 14.1,
+  "completed_sessions": 11,
+  "completion_percent": 15.5,
   "days": [
     {
       "id": "D1",
@@ -494,9 +494,9 @@
       "duration_minutes": 60,
       "extension_minutes": 0,
       "extension_task": null,
-      "status": "not_started",
-      "completed_at": null,
-      "notes": "",
+      "status": "completed",
+      "completed_at": "2026-12-08",
+      "notes": "Completed and pushed to main on 2026-12-08. Completed guided SQL practice covering joins and aggregation. Created and verified PostgreSQL 18.7 tables accounts, idempotency_records, transfers and ledger_entries in the ledger_lab database, using UUID primary keys, foreign keys, UNIQUE and CHECK constraints, TIMESTAMPTZ defaults and BIGINT money columns. Added the ledger history index (account_id, created_at DESC, id DESC). Wrote and executed a balance-from-ledger query using CASE, SUM and COALESCE, and an account-history query with deterministic ordering. Exported the four-table schema to schema.sql and saved both queries in queries.sql; both files were pushed and verified on GitHub. The PostgreSQL ledger tables are currently empty; the balance query returned zero as expected.",
       "tasks": [
         "Complete 15 minutes of guided SQL practice (PostgreSQL Exercises or SQLBolt)",
         "Create the four tables with primary keys, foreign keys, UNIQUE and CHECK constraints",
