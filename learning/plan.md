@@ -286,15 +286,15 @@ Resources: [LeetCode problem set](https://leetcode.com/problemset/) · [NeetCode
 **Deliverable:** Models that create the expected PostgreSQL schema with the same constraints as schema.sql.
 
 **Practice checklist:**
-- [ ] Define the four models and their relationships
-- [ ] Use BigInteger for amounts and balances (check the SQLModel documentation for the right option in your installed version)
-- [ ] Add unique, foreign-key and CHECK constraints
-- [ ] Read the database URL from an environment variable and install a PostgreSQL driver such as psycopg 3
-- [ ] Create the tables in a disposable database with create_all (temporary) and inspect them with psql
+- [x] Define the four models and their relationships
+- [x] Use BigInteger for amounts and balances (verified PostgreSQL DDL)
+- [x] Add unique, foreign-key and CHECK constraints
+- [x] Read the database URL from an environment variable and install Psycopg 3
+- [x] Create the tables in a disposable database with create_all (temporary) and inspect them with psql
 
 **Resources:** [SQLModel documentation](https://sqlmodel.tiangolo.com/) · [SQLAlchemy 2.0 ORM quick start](https://docs.sqlalchemy.org/en/20/orm/quickstart.html) · [PostgreSQL constraints](https://www.postgresql.org/docs/current/ddl-constraints.html) · [psycopg 3 documentation](https://www.psycopg.org/psycopg3/docs/)
 
-**Optional +15 min:** Compare the generated DDL with your hand-written schema from D12 and note any differences.
+**Optional +15 min (completed):** Compared generated DDL with D12 `schema.sql`. Column types, defaults, keys, constraints and index match; some custom constraint names differ, with equivalent enforcement.
 
 
 #### D14 · Wed 09 Dec 2026 · Database sessions, configuration and FastAPI dependencies
