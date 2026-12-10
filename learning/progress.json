@@ -46,8 +46,8 @@
     "weekly_reviews": 12,
     "review_minutes": 240
   },
-  "completed_sessions": 13,
-  "completion_percent": 18.3,
+  "completed_sessions": 14,
+  "completion_percent": 19.7,
   "days": [
     {
       "id": "D1",
@@ -575,9 +575,9 @@
       "duration_minutes": 60,
       "extension_minutes": 15,
       "extension_task": "Trace one request and explain when its session opens and closes.",
-      "status": "not_started",
-      "completed_at": null,
-      "notes": "",
+      "status": "completed",
+      "completed_at": "2026-12-10",
+      "notes": "Completed interactively on 10 December 2026. Reused the D13 Engine configured from DATABASE_URL. Added app/db/session.py with a request-scoped get_session dependency using a Session context manager and yield, ensuring reliable closure without automatic commit. Added GET /readyz to app/routers/health.py using Depends(get_session) and SQLModel Session.exec(text('SELECT 1')).scalar_one(); SQLAlchemy errors return HTTP 503 with a safe detail. Kept GET /healthz independent of PostgreSQL. Verified /readyz returns HTTP 200 with status/database ok and /healthz returns HTTP 200 with status ok. Reviewed Session vs Engine, autobegin, flush/commit/rollback/close and transaction ownership. Changes pushed to main in commit bb63c8a27ad8cb0e3098909c9f2511da7471ffd2.",
       "tasks": [
         "Create the engine from DATABASE_URL read from the environment",
         "Create the get_session dependency and use it in one route",
@@ -2942,7 +2942,7 @@
       "notes": ""
     }
   ],
-  "last_updated": "2026-12-09",
+  "last_updated": "2026-12-10",
   "migration_note": "Earlier revisions (kept for history): Revised on 2026-11-23 after learner clarified that Python fundamentals are not needed. Rebased on 2026-11-23 for a Tuesday 2026-11-24 start; Sundays remain review/rest days; Week 1 is a five-session kickoff; Weeks 2-12 contain six sessions. Revised on 2026-11-24 after external review: changed generic Task API to a simulated double-entry Ledger API; replaced SQLite with PostgreSQL; added idempotency, atomic transfers, concurrency, Alembic, CI/CD, Terraform, a cost-controlled AWS EC2 deployment, Linux troubleshooting and SLO burn-rate alerts. Revised on 2026-11-25 (schema_version 3): removed duplicated in-memory work and merged HTTP basics; moved the first Docker/PostgreSQL container to D11; pushed code from D2 and moved CI to D22 and GHCR publishing to D30; replaced the Task-API-era extension tasks; added a Locust traffic generator, a single Compose-based observability stack, Grafana-managed burn-rate alerts with a local alert sink, BIGINT money columns, Session Manager instead of SSH, five holiday flex sessions (session_type 'flex') and a 3x30-minute optional DSA track. Preserved all 71 dates, the review cadence and D1 completion evidence.",
   "lab_method": "Use a short free browser lab for Docker (D11) and Kubernetes (D31, D32) as a supplement and reproduce everything locally through Colima and k3d. Browser labs are disposable; the repository is the source of truth.",
   "browser_lab_safety": "Do not enter production credentials, AWS keys, tokens or personal data into public labs. Use fake database passwords in local examples.",
