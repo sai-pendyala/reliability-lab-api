@@ -304,14 +304,14 @@ Resources: [LeetCode problem set](https://leetcode.com/problemset/) · [NeetCode
 **Deliverable:** A get_session dependency that closes reliably and a simple connectivity check from the app.
 
 **Practice checklist:**
-- [ ] Create the engine from DATABASE_URL read from the environment
-- [ ] Create the get_session dependency and use it in one route
-- [ ] Explain when a session begins, commits, rolls back and closes
-- [ ] Add a simple database connectivity check and keep secrets out of source files
+- [x] Create the engine from DATABASE_URL read from the environment (reused the D13 engine)
+- [x] Create the get_session dependency and use it in the /readyz route
+- [x] Explain when a session begins, commits, rolls back and closes
+- [x] Add a simple database connectivity check and keep secrets out of source files
 
 **Resources:** [FastAPI dependencies](https://fastapi.tiangolo.com/tutorial/dependencies/) · [FastAPI settings and environment variables](https://fastapi.tiangolo.com/advanced/settings/) · [FastAPI SQL databases (SQLModel)](https://fastapi.tiangolo.com/tutorial/sql-databases/) · [PostgreSQL transactions tutorial](https://www.postgresql.org/docs/current/tutorial-transactions.html)
 
-**Optional +15 min:** Trace one request and explain when its session opens and closes.
+**Optional +15 min:** Trace one request and explain when its session opens and closes. (Lifecycle traced during the implementation and request tests.)
 
 
 #### D15 · Thu 10 Dec 2026 · Persist accounts and ledger history
