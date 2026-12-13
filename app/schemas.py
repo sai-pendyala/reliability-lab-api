@@ -40,6 +40,8 @@ class TransferCreate(BaseModel):
 
 
 class AccountRead(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
     id: UUID
     name: str
     currency: Literal["INR"]
@@ -48,6 +50,8 @@ class AccountRead(BaseModel):
 
 
 class LedgerEntryRead(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
     id: UUID
     account_id: UUID
     transfer_id: UUID
