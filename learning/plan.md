@@ -318,13 +318,13 @@ Resources: [LeetCode problem set](https://leetcode.com/problemset/) · [NeetCode
 
 **60-minute session:** Replace the in-memory accounts and entries with PostgreSQL operations: create, list, retrieve and paginate history; restart the API and confirm the data remains.
 
-**Deliverable:** Account endpoints and entry history backed by PostgreSQL; data survives an API restart.
+**Deliverable:** Account endpoints and entry history backed by PostgreSQL. Committed data was verified directly in PostgreSQL and through API reads; the additional Uvicorn restart check was waived as repetitive by agreement.
 
 **Practice checklist:**
-- [ ] Persist POST /accounts and GET /accounts
-- [ ] Persist GET /accounts/{account_id}
-- [ ] Query entries for an account with stable ordering and pagination
-- [ ] Restart the API and verify persistence; test a foreign-key failure and a uniqueness failure
+- [x] Persist POST /accounts and GET /accounts
+- [x] Persist GET /accounts/{account_id}
+- [x] Query entries for an account with stable ordering and pagination
+- [x] Verify committed data in PostgreSQL; test a foreign-key failure and a uniqueness failure (Uvicorn restart check waived as repetitive)
 
 **Resources:** [FastAPI SQL databases (SQLModel)](https://fastapi.tiangolo.com/tutorial/sql-databases/) · [SQLModel documentation](https://sqlmodel.tiangolo.com/) · [SQLAlchemy 2.0 ORM quick start](https://docs.sqlalchemy.org/en/20/orm/quickstart.html)
 
