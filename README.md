@@ -22,6 +22,72 @@ Build a simulated **double-entry Ledger API** with FastAPI and PostgreSQL. Core 
 
 The project progresses through Docker/Compose, local Kubernetes on k3d, GitHub Actions CI from D22, GHCR image publishing from D30, Terraform, a temporary AWS host, and Prometheus/Grafana-based SLO and incident exercises.
 
+## Database schema and migrations
+
+Alembic manages database schema changes. The application does not create or
+modify tables automatically at startup. The target PostgreSQL database must
+already exist before migrations are applied.
+
+Set `DATABASE_URL` in your shell. Replace the placeholders locally; never
+commit credentials or share a real connection string:
+
+```bash
+export DATABASE_URL="postgresql+psycopg://USER:PASSWORD@HOST:PORT/DATABASE"
+```
+
+Install the project and migration dependencies:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+Check the current database revision and available migration history:
+
+```bash
+python -m alembic current
+python -m alembic history
+```
+
+Apply all pending migrations:
+
+```bash
+python -m alembic upgrade head
+```
+
+When a model change requires a schema change, generate a candidate revision:
+
+```bash
+python -m alembic revision --autogenerate -m "describe schema change"
+```
+
+Review the generated file in `alembic/versions/` before applying it. Confirm
+that table and column changes, constraints, foreign keys, indexes, server
+defaults and any data-preservation requirements are correct. Autogeneration
+is a starting point, not a substitute for reviewing the migration.
+
+Apply the reviewed revision:
+
+```bash
+python -m alembic upgrade head
+```
+
+Revert the most recent revision:
+
+```bash
+python -m alembic downgrade -1
+```
+
+Revert all revisions (destructive; use only with a disposable database):
+
+```bash
+python -m alembic downgrade base
+```
+
+Alembic reads the connection from `DATABASE_URL` and the model metadata from
+`app.models`. Keep migration files under version control. Do not use
+`SQLModel.metadata.create_all()` as an application startup or schema
+deployment mechanism.
+
 ## Repository workflow
 
 Work through one day at a time. Commit and push at the end of each session, beginning with the Day 2 push of the Day 1 project. Use this repository for the code; keep it free of credentials, real customer data, private keys, tokens, `.env` files and Terraform state.
@@ -44,7 +110,7 @@ Development is on an Apple Silicon Mac with 8 GB RAM using Colima (not Docker De
 .
 ├── .gitignore
 ├── main.py               # Day 1 FastAPI starter
-├── requirements.txt      # Direct application dependency
+├── requirements.txt      # Application and migration dependencies
 ├── learning/
 │   ├── plan.md
 │   ├── project-spec.md
@@ -52,6 +118,8 @@ Development is on an Apple Silicon Mac with 8 GB RAM using Colima (not Docker De
 │   ├── resource-review.md
 │   └── weekly-reviews.md
 ├── app/                  # Ledger API source, added incrementally
+├── alembic.ini           # Alembic configuration (connection via DATABASE_URL)
+├── alembic/              # Migration environment and versioned revisions
 ├── tests/
 ├── alembic/
 └── .github/workflows/    # CI from D22
