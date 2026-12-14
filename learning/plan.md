@@ -333,14 +333,14 @@ Resources: [LeetCode problem set](https://leetcode.com/problemset/) · [NeetCode
 
 **60-minute session:** Introduce Alembic: configure it from DATABASE_URL and the SQLModel metadata, generate and review the initial migration, upgrade from an empty database, downgrade and upgrade again, and stop using create_all.
 
-**Deliverable:** A versioned initial migration that builds the ledger schema from an empty database.
+**Deliverable:** A versioned initial migration that builds the ledger schema from an empty database. Verified in the disposable `ledger_d16_lab` database with a successful upgrade, schema inspection, downgrade to base and second upgrade.
 
 **Practice checklist:**
-- [ ] Initialise Alembic and point it at DATABASE_URL and the model metadata
-- [ ] Generate the initial migration and review every statement
-- [ ] Upgrade an empty database to head and inspect the schema
-- [ ] Downgrade and upgrade again in a disposable database
-- [ ] Remove create_all and document the migration commands in the README
+- [x] Initialise Alembic and point it at DATABASE_URL and the model metadata
+- [x] Generate the initial migration and review every statement
+- [x] Upgrade an empty database to head and inspect the schema
+- [x] Downgrade and upgrade again in a disposable database
+- [x] Confirm no application `create_all()` calls remain and document migration commands in the README
 
 **Resources:** [Alembic tutorial](https://alembic.sqlalchemy.org/en/latest/tutorial.html) · [Alembic: auto-generating migrations](https://alembic.sqlalchemy.org/en/latest/autogenerate.html)
 
